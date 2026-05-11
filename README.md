@@ -3,6 +3,7 @@
 Portfolio técnico de proyectos personales.
 
 **Live**: https://llorensguillaumes.github.io/Portfolio-web/
+**CV (PDF)**: https://llorensguillaumes.github.io/Portfolio-web/CV-JoanLlorens.pdf
 
 ## Proyectos incluidos
 

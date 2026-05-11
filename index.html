@@ -267,6 +267,37 @@
       page-break-inside: avoid;
     }
   }
+
+  /* ---------- DOWNLOAD CV BUTTON ---------- */
+  .cv-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1a3d6b;
+    color: #ffffff !important;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 9.5pt;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .cv-download:hover {
+    background: #2c5288;
+  }
+  @media (max-width: 600px) {
+    .cv-download {
+      display: flex;
+      justify-content: center;
+      width: fit-content;
+    }
+  }
+  @media print {
+    .cv-download {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -279,6 +310,7 @@
     <span><a href="https://www.linkedin.com/in/joan-llorens-guillaumes">LinkedIn</a></span>
     <span><a href="https://github.com/LlorensGuillaumes">GitHub</a></span>
   </div>
+  <a href="CV-JoanLlorens.pdf" class="cv-download" download>⬇ Descargar CV (PDF)</a>
 </header>
 
 <div class="intro">
