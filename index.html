@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joan Llorens — Full Stack Developer. React, Node.js, TypeScript. Portfolio técnico con Patrimonio Europeo, Agenda_Geoloc, Rumicup y otros proyectos en producción.">
+<meta name="author" content="Joan Llorens Guillaumes">
+
+<!-- Open Graph (para compartir en LinkedIn, Twitter, WhatsApp) -->
+<meta property="og:title" content="Joan Llorens — Full Stack Developer">
+<meta property="og:description" content="Portfolio técnico: React, Node.js, TypeScript. Proyectos en producción incluyendo Patrimonio Europeo (258k monumentos catalogados) y app móvil con geofencing.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+
+<!-- Favicon en SVG inline (emoji ladrillo/herramientas) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<title>Joan Llorens — Full Stack Developer</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    background: #f4f7fa;
+  }
+
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 24px 60px;
+    background: #ffffff;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.06);
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 16px 14px 40px;
+      box-shadow: none;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 22px !important;
+    }
+    .subtitle {
+      font-size: 14px !important;
+    }
+    .contact {
+      font-size: 13px !important;
+    }
+    .contact span {
+      display: block;
+      margin-bottom: 4px;
+      margin-right: 0 !important;
+    }
+    .project-content {
+      grid-template-columns: 1fr !important;
+    }
+    .double {
+      grid-template-columns: 1fr !important;
+    }
+    .tech-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .tech-grid dt {
+      margin-top: 6px;
+    }
+    .project-header {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 2px;
+    }
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    border-bottom: 2px solid #1a3d6b;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1a3d6b;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    font-size: 12pt;
+    color: #555;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .contact {
+    margin-top: 8px;
+    font-size: 9.5pt;
+    color: #555;
+  }
+  .contact a {
+    color: #1a3d6b;
+    text-decoration: none;
+  }
+  .contact span {
+    margin-right: 14px;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro {
+    background: #f4f7fa;
+    border-left: 3px solid #1a3d6b;
+    padding: 10px 14px;
+    margin-bottom: 22px;
+    font-size: 10pt;
+    color: #333;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  h2 {
+    font-size: 13pt;
+    color: #1a3d6b;
+    margin-bottom: 8px;
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .project {
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #e0e6ed;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a3d6b;
+  }
+
+  .project-url {
+    font-size: 9.5pt;
+    color: #1a3d6b;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .project-tagline {
+    font-size: 10pt;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .project-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .block-label {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1a3d6b;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul li {
+    position: relative;
+    padding-left: 12px;
+    margin-bottom: 3px;
+    font-size: 9.5pt;
+    color: #2a2a2a;
+  }
+  ul li::before {
+    content: "▸";
+    color: #1a3d6b;
+    position: absolute;
+    left: 0;
+    font-size: 8pt;
+    top: 1px;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .tag {
+    background: #eef3f8;
+    color: #1a3d6b;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 500;
+  }
+
+  /* ---------- DOUBLE PROJECT (apps menores) ---------- */
+  .double {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .double .project {
+    margin-bottom: 0;
+  }
+  .double .project-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---------- TECH SUMMARY ---------- */
+  .tech-summary {
+    background: #f4f7fa;
+    border-left: 3px solid #1a3d6b;
+    padding: 12px 14px;
+    margin-top: 12px;
+    page-break-inside: avoid;
+  }
+  .tech-summary h2 {
+    margin-bottom: 8px;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 4px 12px;
+    font-size: 9.5pt;
+  }
+  .tech-grid dt {
+    font-weight: 700;
+    color: #1a3d6b;
+  }
+  .tech-grid dd {
+    color: #2a2a2a;
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print {
+    body {
+      max-width: 100%;
+    }
+    .project, .tech-summary {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Joan Llorens</h1>
+  <div class="subtitle">Desarrollador Full Stack · React · Node.js · TypeScript</div>
+  <div class="contact">
+    <span>✉ j.llorens@uniogestio.com</span>
+    <span><a href="https://www.linkedin.com/in/joan-llorens-guillaumes">LinkedIn</a></span>
+    <span><a href="https://github.com/LlorensGuillaumes">GitHub</a></span>
+  </div>
+</header>
+
+<div class="intro">
+  Portfolio técnico de proyectos personales activos. Combinan stack
+  moderno (React 19, React Native, TypeScript, Node.js, PostgreSQL,
+  Drizzle ORM) con resolución de problemas reales: rendimiento,
+  internacionalización, GIS desktop y móvil, geofencing, algoritmos
+  y arquitectura full stack en producción.
+</div>
+
+<!-- ============== PATRIMONIO EUROPEO ============== -->
+<section class="project">
+  <div class="project-header">
+    <div class="project-title">Patrimonio Europeo</div>
+    <a href="https://patrimonioeuropeo.es" class="project-url">patrimonioeuropeo.es</a>
+  </div>
+  <div class="project-tagline">
+    SPA full stack para divulgación de patrimonio cultural europeo.
+    ~258.000 monumentos catalogados, ~30.000 georreferenciados con
+    componente GIS interactivo.
+  </div>
+
+  <div class="project-content">
+    <div>
+      <div class="block-label">Frontend</div>
+      <ul>
+        <li>React 19 + Vite, lazy loading por ruta</li>
+        <li>react-leaflet con clustering por viewport</li>
+        <li>Filtros geográficos en cascada y filtros de contenido excluyentes</li>
+        <li>Internacionalización a 8 idiomas con react-i18next</li>
+        <li>PWA con vite-plugin-pwa, cache strategies diferenciadas (7d / 30d / 1h)</li>
+        <li>Context API para estado global, sin librerías externas</li>
+      </ul>
+    </div>
+    <div>
+      <div class="block-label">Backend</div>
+      <ul>
+        <li>Express + PostgreSQL (Neon serverless) + Drizzle ORM</li>
+        <li>Autenticación JWT con interceptor cliente y limpieza 401</li>
+        <li>Integración Wikidata SPARQL para enriquecimiento multilingüe</li>
+        <li>Endpoints geográficos optimizados (~258k registros)</li>
+        <li>Despliegue: Netlify (front) + Render (back)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block-label">Problemas resueltos en producción</div>
+  <ul>
+    <li><strong>Rate limit 429</strong> en backend — resuelto con token-based request deduplication y exponential backoff</li>
+    <li><strong>Re-renders excesivos en mapa</strong> — useMemo en filtros derivados (mapContentFilters) eliminó loop infinito</li>
+    <li><strong>Eventos del mapa</strong> — debouncing 250ms en moveend para reducir cargas redundantes</li>
+    <li><strong>Persistencia de estado</strong> — caché de markers y bounds en AppContext para volver de detalle sin perder vista</li>
+  </ul>
+
+  <div class="stack">
+    <span class="tag">React 19</span>
+    <span class="tag">Vite</span>
+    <span class="tag">Leaflet</span>
+    <span class="tag">react-i18next</span>
+    <span class="tag">Express</span>
+    <span class="tag">PostgreSQL</span>
+    <span class="tag">Drizzle ORM</span>
+    <span class="tag">PWA</span>
+    <span class="tag">Wikidata SPARQL</span>
+  </div>
+</section>
+
+<!-- ============== AGENDA_GEOLOC ============== -->
+<section class="project">
+  <div class="project-header">
+    <div class="project-title">Agenda_Geoloc</div>
+    <a href="https://github.com/LlorensGuillaumes/Agenda_Geoloc" class="project-url">github.com/LlorensGuillaumes/Agenda_Geoloc</a>
+  </div>
+  <div class="project-tagline">
+    App móvil de agenda con alarmas por hora, por ubicación (geofencing)
+    y combinables. Sistema de amigos privacy-by-design: una persona puede
+    crear alarmas en la agenda de otra sin que se comparta nunca la
+    ubicación, solo la definición.
+  </div>
+
+  <div class="project-content">
+    <div>
+      <div class="block-label">Mobile</div>
+      <ul>
+        <li>React Native + Expo SDK 54 (managed) con expo-router</li>
+        <li>NativeWind v4 (Tailwind para RN) y i18n a 3 idiomas (es/en/ca)</li>
+        <li>react-native-maps + expo-location para selección y geofencing</li>
+        <li>Zustand (auth) + React Query (server cache) + SecureStore (token)</li>
+        <li>react-hook-form + zod resolver para validación de formularios</li>
+        <li>expo-notifications para alarmas locales y triggers por ubicación</li>
+      </ul>
+    </div>
+    <div>
+      <div class="block-label">Backend &amp; arquitectura</div>
+      <ul>
+        <li>Node 20 + Express + Better-Auth (bearer tokens)</li>
+        <li>Drizzle ORM + Zod sobre Turso (libSQL/SQLite serverless)</li>
+        <li>Monorepo pnpm workspaces con paquetes compartidos
+          (<code>@agenda/shared</code> con Zod schemas, <code>@agenda/db</code> con migraciones)</li>
+        <li>API REST con validación end-to-end de tipos compartidos
+          entre cliente y servidor</li>
+        <li>Despliegue API en Render; mobile en development build local</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block-label">Decisiones técnicas destacables</div>
+  <ul>
+    <li><strong>Privacy-by-design</strong> — amigos pueden añadir alarmas
+      a la agenda del otro sin acceder ni compartir su ubicación; solo se
+      transmite la definición de la alarma.</li>
+    <li><strong>Auth desde RN</strong> — Better-Auth rechazaba POST sin
+      header Origin (anti-CSRF de browsers). Solución: cliente RN envía
+      siempre <code>Origin: http://localhost:8081</code>, valor incluido
+      en <code>trustedOrigins</code> del backend.</li>
+    <li><strong>pnpm + Expo + monorepo</strong> — combinación con
+      fricciones específicas: <code>disableHierarchicalLookup: false</code>
+      en metro.config.js (al revés que en monorepos npm/yarn) y promoción
+      de deps transitivas a direct deps.</li>
+  </ul>
+
+  <div class="stack">
+    <span class="tag">React Native</span>
+    <span class="tag">Expo</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">NativeWind</span>
+    <span class="tag">Zustand</span>
+    <span class="tag">React Query</span>
+    <span class="tag">Express</span>
+    <span class="tag">Better-Auth</span>
+    <span class="tag">Drizzle ORM</span>
+    <span class="tag">Turso</span>
+    <span class="tag">Zod</span>
+    <span class="tag">pnpm workspaces</span>
+  </div>
+</section>
+
+<!-- ============== RUMICUP ============== -->
+<section class="project">
+  <div class="project-header">
+    <div class="project-title">Rumicup</div>
+    <a href="https://github.com/LlorensGuillaumes/Rumicup" class="project-url">github.com/LlorensGuillaumes/Rumicup</a>
+  </div>
+  <div class="project-tagline">
+    Solver de Rummikub en TypeScript. ~544 líneas con algoritmo de
+    backtracking y siete heurísticas estratégicas. Construido en un
+    fin de semana.
+  </div>
+
+  <div class="project-content">
+    <div>
+      <div class="block-label">Algoritmo</div>
+      <ul>
+        <li>Backtracking sobre el espacio de jugadas válidas</li>
+        <li>7 heurísticas estratégicas para poda de ramas</li>
+        <li>Validación de combinaciones (escaleras y grupos)</li>
+        <li>Optimización de orden de exploración</li>
+      </ul>
+    </div>
+    <div>
+      <div class="block-label">Stack</div>
+      <ul>
+        <li>TypeScript + React frontend (interfaz interactiva)</li>
+        <li>Hono framework + Drizzle ORM + SQLite (backend)</li>
+        <li>Tests unitarios con Vitest (API equivalente a Jest)</li>
+        <li>Build con Vite y despliegue separado front/back</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack">
+    <span class="tag">TypeScript</span>
+    <span class="tag">React</span>
+    <span class="tag">Hono</span>
+    <span class="tag">Drizzle ORM</span>
+    <span class="tag">SQLite</span>
+    <span class="tag">Vitest</span>
+    <span class="tag">Algoritmos</span>
+  </div>
+</section>
+
+<!-- ============== APPS MENORES ============== -->
+<section class="project">
+  <h2>Otros proyectos</h2>
+
+  <div class="double">
+    <div class="project">
+      <div class="project-header">
+        <div class="project-title">AgendaDespeses</div>
+      </div>
+      <div class="project-tagline">
+        Gestor de gastos compartidos familiares.
+      </div>
+      <div class="project-content">
+        <div>
+          <ul>
+            <li>React + TypeScript + Tailwind</li>
+            <li>Firebase Authentication y Firestore</li>
+            <li>Backend Render para evitar plan Blaze</li>
+            <li>Reparto automatizado de gastos por categorías</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <div class="project-title">Igualda15</div>
+      </div>
+      <div class="project-tagline">
+        App responsive con Firebase como backend.
+      </div>
+      <div class="project-content">
+        <div>
+          <ul>
+            <li>React + TypeScript + Tailwind</li>
+            <li>Firebase Authentication y Firestore</li>
+            <li>UI responsive optimizada para móvil</li>
+            <li>Despliegue gratuito serverless</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TECH SUMMARY ============== -->
+<section class="tech-summary">
+  <h2>Resumen técnico</h2>
+  <dl class="tech-grid">
+    <dt>Frontend web</dt>
+    <dd>React 19, Vite, TypeScript, react-leaflet, react-i18next, Tailwind, PWA</dd>
+
+    <dt>Mobile</dt>
+    <dd>React Native, Expo SDK 54, expo-router, NativeWind v4, react-native-maps, expo-location, expo-notifications</dd>
+
+    <dt>Estado y forms</dt>
+    <dd>Zustand, React Query, Context API, react-hook-form, Zod</dd>
+
+    <dt>Backend</dt>
+    <dd>Node.js, Express, Hono, JWT, Better-Auth, REST APIs</dd>
+
+    <dt>Bases de datos</dt>
+    <dd>PostgreSQL (Neon serverless), Turso (libSQL), Drizzle ORM, MongoDB, SQLite, Firebase Firestore</dd>
+
+    <dt>Testing</dt>
+    <dd>Vitest, Jest (proyectos anteriores)</dd>
+
+    <dt>DevOps / Deploy</dt>
+    <dd>pnpm workspaces (monorepo), Netlify, Render, Firebase Hosting, IIS, GitHub Actions</dd>
+
+    <dt>Datos / GIS</dt>
+    <dd>Leaflet, Wikidata SPARQL, OpenData regionales, geofencing, normalización geográfica</dd>
+
+    <dt>Patrones</dt>
+    <dd>Refactorización en proyectos legacy (jQuery/Knockout → React, .NET MVC → SPA), monorepo con paquetes compartidos, privacy-by-design</dd>
+  </dl>
+</section>
+
+</body>
+</html>
